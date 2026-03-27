@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamKeller | Início</title>
+  <meta name="description" content="StreamKeller: filmes, séries e documentários em um só lugar. Aproveite 7 dias grátis e descubra nosso catálogo premium." />
+  <link rel="canonical" href="https://streamkeller.example.com/index.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StreamKeller | Início" />
+  <meta property="og:description" content="StreamKeller: descubra o melhor do entretenimento on demand." />
+  <meta property="og:image" content="assets/images/og-image.jpg" />
+  <meta property="og:url" content="https://streamkeller.example.com/index.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/css/styles.css" as="style" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preload" href="assets/js/app.js" as="script" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "StreamKeller",
+    "url": "https://streamkeller.example.com/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://streamkeller.example.com/pages/catalogo.html?query={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body data-page="home">
+  <header class="site-header" role="banner" aria-label="Cabeçalho do site">
+    <div class="container nav">
+      <a href="index.html" class="logo">StreamKeller</a>
+      <nav aria-label="Menu principal">
+        <a href="#/home">Início</a>
+        <a href="#/catalogo">Catálogo</a>
+        <a href="#/planos">Planos</a>
+        <a href="#/login" class="btn btn-outline">Entrar</a>
+      </nav>
+      <button id="theme-toggle" class="btn btn-secondary" aria-label="Alternar tema escuro/claro">Tema</button>
+    </div>
+  </header>
+
+  <main id="app-home" role="main">
+    <section class="hero" aria-label="Apresentação principal">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="badge">7 dias grátis + 5000 horas de conteúdo</span>
+        <h1>O melhor do entretenimento em um só lugar</h1>
+        <p>Filmes, séries e documentários atualizados semanalmente com recomendações inteligentes e experiência personalizada.</p>
+        <p class="microcopy">Oferta por tempo limitado: experimente grátis e cancele quando quiser.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="pages/detalhe.html" aria-label="Assistir agora">Assistir agora</a>
+          <a class="btn btn-secondary" href="pages/catalogo.html" aria-label="Explorar catálogo">Explorar catálogo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="section-header">
+        <h2>Em alta</h2>
+        <a href="pages/catalogo.html">Ver tudo</a>
+      </div>
+      <div class="card-row" id="trending-row"></div>
+    </section>
+
+    <section class="container section">
+      <div class="section-header">
+        <h2>Originais StreamKeller</h2>
+        <a href="pages/catalogo.html">Ver tudo</a>
+      </div>
+      <div class="card-row" id="originals-row"></div>
+    </section>
+
+    <section class="container section">
+      <div class="section-header">
+        <h2>Continue vendo</h2>
+        <a href="pages/catalogo.html">Ver todo catálogo</a>
+      </div>
+      <div class="card-row" id="continue-row"></div>
+    </section>
+
+    <section class="container section promo-grid">
+      <article class="promo-card">
+        <h3>Perfis para toda a família</h3>
+        <p>Crie perfis individuais e receba sugestões conforme seu gosto.</p>
+      </article>
+      <article class="promo-card">
+        <h3>Assista onde quiser</h3>
+        <p>Compatível com desktop, tablet, smart TV e smartphone.</p>
+      </article>
+      <article class="promo-card">
+        <h3>Planos flexíveis</h3>
+        <p>Escolha o plano que combina com seu consumo.</p>
+      </article>
+    </section>
+
+    <!-- SPA Sections -->
+    <section id="app-catalog" class="container page-spacing hidden" aria-live="polite" aria-label="Catálogo">
+      <h1>Catálogo</h1>
+      <div class="filters">
+        <button class="filter active">Todos</button>
+        <button class="filter">Ação</button>
+        <button class="filter">Drama</button>
+        <button class="filter">Ficção</button>
+        <button class="filter">Documentário</button>
+      </div>
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </section>
+
+    <section id="app-planos" class="container page-spacing hidden" aria-live="polite" aria-label="Planos">
+      <h1>Planos</h1>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <h2>Básico</h2>
+          <strong>R$ 19,90<span>/mês</span></strong>
+          <ul>
+            <li>1 tela por vez</li>
+            <li>Qualidade HD</li>
+            <li>Catálogo completo</li>
+          </ul>
+          <a href="#/login" class="btn btn-secondary btn-block">Assinar</a>
+        </article>
+        <article class="price-card featured">
+          <div class="price-badge">Mais escolhido</div>
+          <h2>Padrão</h2>
+          <strong>R$ 29,90<span>/mês</span></strong>
+          <ul>
+            <li>2 telas simultâneas</li>
+            <li>Full HD</li>
+            <li>Downloads offline</li>
+          </ul>
+          <a href="#/login" class="btn btn-primary btn-block">Assinar</a>
+        </article>
+        <article class="price-card">
+          <h2>Premium</h2>
+          <strong>R$ 39,90<span>/mês</span></strong>
+          <ul>
+            <li>4 telas simultâneas</li>
+            <li>4K + HDR</li>
+            <li>Perfis extras</li>
+          </ul>
+          <a href="#/login" class="btn btn-secondary btn-block">Assinar</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="app-login" class="container page-spacing hidden" aria-live="polite" aria-label="Login">
+      <h1>Login</h1>
+      <form class="auth-card" aria-label="Entrar no StreamKeller">
+        <label>
+          <span>E-mail</span>
+          <input type="email" name="email" placeholder="seuemail@exemplo.com" required />
+        </label>
+        <label>
+          <span>Senha</span>
+          <input type="password" name="password" placeholder="Digite sua senha" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Acessar</button>
+        <p class="auth-links">Ainda não tem conta? <a href="#/planos">Escolha um plano</a></p>
+      </form>
+    </section>
+
+    <section id="app-detalhe" class="container page-spacing hidden" aria-live="polite" aria-label="Detalhes do título">
+      <h1>Horizonte Vermelho</h1>
+      <p>Quando uma falha orbital ameaça a Terra, uma equipe embarca em uma missão arriscada para evitar o colapso.</p>
+      <a href="#/catalogo" class="btn btn-secondary">Voltar ao catálogo</a>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <strong>StreamKeller</strong>
+        <p>Protótipo web inspirado em plataformas de streaming.</p>
+      </div>
+      <div>
+        <a href="pages/planos.html" aria-label="Ir para Planos">Planos</a>
+        <a href="pages/login.html" aria-label="Ir para Entrar">Entrar</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

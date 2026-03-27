@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamKeller | Catálogo</title>
+  <meta name="description" content="Catálogo de StreamKeller: encontre filmes e séries por gênero, popularidade e lançamentos." />
+  <link rel="canonical" href="https://streamkeller.example.com/pages/catalogo.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StreamKeller | Catálogo" />
+  <meta property="og:description" content="Catálogo de StreamKeller: encontre filmes e séries por gênero, popularidade e lançamentos." />
+  <meta property="og:image" content="../assets/images/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="../assets/css/styles.css" as="style" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body data-page="catalogo">
+  <header class="site-header" role="banner" aria-label="Cabeçalho do site">
+    <div class="container nav">
+      <a href="../index.html" class="logo">StreamKeller</a>
+      <nav aria-label="Menu principal">
+        <a href="catalogo.html">Catálogo</a>
+        <a href="planos.html">Planos</a>
+        <a href="login.html" class="btn btn-outline">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-spacing">
+    <div class="page-hero compact">
+      <h1>Catálogo</h1>
+      <p>Explore por gênero, popularidade e lançamentos.</p>
+    </div>
+
+    <nav id="breadcrumb" class="breadcrumb" aria-label="Breadcrumb"></nav>
+
+    <div class="filters">
+      <button class="filter active">Todos</button>
+      <button class="filter">Ação</button>
+      <button class="filter">Drama</button>
+      <button class="filter">Ficção</button>
+      <button class="filter">Documentário</button>
+    </div>
+
+    <div class="catalog-grid" id="catalog-grid"></div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <strong>StreamKeller</strong>
+        <p>Catálogo completo para todos os gostos.</p>
+      </div>
+      <div>
+        <a href="planos.html">Planos</a>
+        <a href="login.html">Entrar</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/data.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

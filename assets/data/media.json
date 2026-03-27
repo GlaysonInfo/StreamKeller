@@ -1,0 +1,10 @@
+[
+  { "title": "Horizonte Vermelho", "genre": "Ficção", "year": 2026, "rating": "4.8", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" },
+  { "title": "Cidade Infinita", "genre": "Drama", "year": 2025, "rating": "4.7", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" },
+  { "title": "Além do Código", "genre": "Documentário", "year": 2026, "rating": "4.9", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" },
+  { "title": "Noite Polar", "genre": "Suspense", "year": 2024, "rating": "4.5", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" },
+  { "title": "Queda Solar", "genre": "Ação", "year": 2026, "rating": "4.6", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" },
+  { "title": "Arquivo Ômega", "genre": "Ficção", "year": 2025, "rating": "4.6", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" },
+  { "title": "Linha do Tempo", "genre": "Drama", "year": 2024, "rating": "4.3", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" },
+  { "title": "Sinal Perdido", "genre": "Mistério", "year": 2026, "rating": "4.4", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" }
+]
