@@ -1,10 +1,82 @@
 [
-  { "title": "Horizonte Vermelho", "genre": "Ficção", "year": 2026, "rating": "4.8", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" },
-  { "title": "Cidade Infinita", "genre": "Drama", "year": 2025, "rating": "4.7", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" },
-  { "title": "Além do Código", "genre": "Documentário", "year": 2026, "rating": "4.9", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" },
-  { "title": "Noite Polar", "genre": "Suspense", "year": 2024, "rating": "4.5", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" },
-  { "title": "Queda Solar", "genre": "Ação", "year": 2026, "rating": "4.6", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" },
-  { "title": "Arquivo Ômega", "genre": "Ficção", "year": 2025, "rating": "4.6", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" },
-  { "title": "Linha do Tempo", "genre": "Drama", "year": 2024, "rating": "4.3", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" },
-  { "title": "Sinal Perdido", "genre": "Mistério", "year": 2026, "rating": "4.4", "posterWebp": "assets/images/poster-placeholder.webp", "posterJpg": "assets/images/poster-placeholder.jpg" }
+  {
+    "title": "Horizonte Vermelho",
+    "genre": "Ficção",
+    "poster": "assets/images/catalog/01-horizonte-vermelho.png",
+    "backdrop": "assets/images/catalog/01-horizonte-vermelho-backdrop.png",
+    "posterWebp": "assets/images/catalog/01-horizonte-vermelho.webp",
+    "posterJpg": "assets/images/catalog/01-horizonte-vermelho.jpg",
+    "year": 2026,
+    "rating": "4.5"
+  },
+  {
+    "title": "Cidade Submersa",
+    "genre": "Drama",
+    "poster": "assets/images/catalog/02-cidade-submersa.png",
+    "backdrop": "assets/images/catalog/02-cidade-submersa-backdrop.png",
+    "posterWebp": "assets/images/catalog/02-cidade-submersa.webp",
+    "posterJpg": "assets/images/catalog/02-cidade-submersa.jpg",
+    "year": 2026,
+    "rating": "4.5"
+  },
+  {
+    "title": "Último Protocolo",
+    "genre": "Ação",
+    "poster": "assets/images/catalog/03-ultimo-protocolo.png",
+    "backdrop": "assets/images/catalog/03-ultimo-protocolo-backdrop.png",
+    "posterWebp": "assets/images/catalog/03-ultimo-protocolo.webp",
+    "posterJpg": "assets/images/catalog/03-ultimo-protocolo.jpg",
+    "year": 2026,
+    "rating": "4.5"
+  },
+  {
+    "title": "Além da Névoa",
+    "genre": "Suspense",
+    "poster": "assets/images/catalog/04-alem-da-nevoa.png",
+    "backdrop": "assets/images/catalog/04-alem-da-nevoa-backdrop.png",
+    "posterWebp": "assets/images/catalog/04-alem-da-nevoa.webp",
+    "posterJpg": "assets/images/catalog/04-alem-da-nevoa.jpg",
+    "year": 2026,
+    "rating": "4.5"
+  },
+  {
+    "title": "Pulso da Terra",
+    "genre": "Documentário",
+    "poster": "assets/images/catalog/05-pulso-da-terra.png",
+    "backdrop": "assets/images/catalog/05-pulso-da-terra-backdrop.png",
+    "posterWebp": "assets/images/catalog/05-pulso-da-terra.webp",
+    "posterJpg": "assets/images/catalog/05-pulso-da-terra.jpg",
+    "year": 2026,
+    "rating": "4.5"
+  },
+  {
+    "title": "Código Atlas",
+    "genre": "Ficção",
+    "poster": "assets/images/catalog/06-codigo-atlas.png",
+    "backdrop": "assets/images/catalog/06-codigo-atlas-backdrop.png",
+    "posterWebp": "assets/images/catalog/06-codigo-atlas.webp",
+    "posterJpg": "assets/images/catalog/06-codigo-atlas.jpg",
+    "year": 2026,
+    "rating": "4.5"
+  },
+  {
+    "title": "Noite de Vidro",
+    "genre": "Drama",
+    "poster": "assets/images/catalog/07-noite-de-vidro.png",
+    "backdrop": "assets/images/catalog/07-noite-de-vidro-backdrop.png",
+    "posterWebp": "assets/images/catalog/07-noite-de-vidro.webp",
+    "posterJpg": "assets/images/catalog/07-noite-de-vidro.jpg",
+    "year": 2026,
+    "rating": "4.5"
+  },
+  {
+    "title": "Rota 27",
+    "genre": "Ação",
+    "poster": "assets/images/catalog/08-rota-27.png",
+    "backdrop": "assets/images/catalog/08-rota-27-backdrop.png",
+    "posterWebp": "assets/images/catalog/08-rota-27.webp",
+    "posterJpg": "assets/images/catalog/08-rota-27.jpg",
+    "year": 2026,
+    "rating": "4.5"
+  }
 ]

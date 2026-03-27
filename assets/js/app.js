@@ -1,221 +1,168 @@
-function createCard(item) {
-  const article = document.createElement('article');
-  article.className = 'media-card';
+(function () {
+  const data = window.STREAMKELLER_DATA;
+  if (!data || !Array.isArray(data.catalog)) return;
 
-  const poster = document.createElement('div');
-  poster.className = 'poster';
-  const picture = document.createElement('picture');
+  const state = {
+    items: data.catalog,
+    activeFilter: "Todos"
+  };
 
-  const sourceWebp = document.createElement('source');
-  sourceWebp.type = 'image/webp';
-  sourceWebp.srcset = `${item.posterWebp} 480w, ${item.posterWebp} 800w`;
-  sourceWebp.sizes = '(max-width: 720px) 100vw, 330px';
-  picture.appendChild(sourceWebp);
-
-  const sourceJpg = document.createElement('source');
-  sourceJpg.type = 'image/jpeg';
-  sourceJpg.srcset = `${item.posterJpg} 480w, ${item.posterJpg} 800w`;
-  sourceJpg.sizes = '(max-width: 720px) 100vw, 330px';
-  picture.appendChild(sourceJpg);
-
-  const img = document.createElement('img');
-  img.src = item.posterJpg;
-  img.alt = `${item.title} poster`;
-  img.loading = 'lazy';
-  img.width = 320;
-  img.height = 180;
-  picture.appendChild(img);
-
-  poster.appendChild(picture);
-
-  const info = document.createElement('div');
-  info.className = 'media-info';
-
-  const title = document.createElement('h3');
-  title.textContent = item.title;
-
-  const meta = document.createElement('p');
-  meta.textContent = `${item.genre} • ${item.year} • Avaliação ${item.rating}`;
-
-  info.appendChild(title);
-  info.appendChild(meta);
-
-  article.appendChild(poster);
-  article.appendChild(info);
-
-  article.tabIndex = 0;
-  article.setAttribute('role', 'button');
-  article.setAttribute('aria-label', `Abrir detalhes de ${item.title}`);
-
-  function addToContinue() {
-    const lastSeen = JSON.parse(localStorage.getItem('lastSeen') || '[]');
-    const unique = lastSeen.filter(entry => entry.title !== item.title);
-    unique.unshift(item);
-    localStorage.setItem('lastSeen', JSON.stringify(unique.slice(0, 6)));
+  function injectRuntimeStyles() {
+    if (document.getElementById("streamkeller-runtime-styles")) return;
+    const style = document.createElement("style");
+    style.id = "streamkeller-runtime-styles";
+    style.textContent = `
+      .sk-card, .sk-catalog-card {
+        overflow: hidden;
+        border-radius: 20px;
+        background: #12131a;
+        border: 1px solid rgba(255,255,255,.08);
+        box-shadow: 0 10px 30px rgba(0,0,0,.28);
+      }
+      .sk-card a, .sk-catalog-card a { text-decoration: none; color: inherit; display: block; }
+      .sk-card img, .sk-catalog-card img {
+        display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover;
+      }
+      .sk-card-body, .sk-catalog-body {
+        padding: 14px 14px 16px;
+      }
+      .sk-title {
+        margin: 0 0 6px;
+        font-size: 1rem;
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .sk-meta {
+        margin: 0;
+        font-size: .9rem;
+        opacity: .8;
+      }
+      .card-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 18px;
+      }
+      .catalog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 22px;
+      }
+      .page-hero.compact {
+        margin-bottom: 18px;
+      }
+      .breadcrumb {
+        margin: 0 0 18px;
+        opacity: .8;
+      }
+      .filter.active {
+        outline: 2px solid rgba(229, 9, 20, .5);
+      }
+      .hero {
+        background-size: cover;
+        background-position: center;
+      }
+    `;
+    document.head.appendChild(style);
   }
 
-  article.addEventListener('click', () => {
-    addToContinue();
-    window.location.href = 'pages/detalhe.html';
-  });
+  function buildCard(item, catalogMode = false) {
+    const article = document.createElement("article");
+    article.className = catalogMode ? "sk-catalog-card" : "sk-card";
 
-  article.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      addToContinue();
-      window.location.href = 'pages/detalhe.html';
+    const hrefPrefix = document.body.dataset.page === "catalogo" ? "" : "pages/";
+    article.innerHTML = `
+      <a href="${hrefPrefix}detalhe.html?id=${item.id}" aria-label="Abrir ${item.title}">
+        <img src="${item.posterUrl}" alt="Pôster de ${item.title}" loading="lazy">
+        <div class="${catalogMode ? "sk-catalog-body" : "sk-card-body"}">
+          <h3 class="sk-title">${item.title}</h3>
+          <p class="sk-meta">${item.genre} • ${item.year} • ${item.duration}</p>
+        </div>
+      </a>
+    `;
+    return article;
+  }
+
+  function renderRow(selector, items) {
+    const root = document.querySelector(selector);
+    if (!root) return;
+    root.innerHTML = "";
+    items.forEach((item) => root.appendChild(buildCard(item, false)));
+  }
+
+  function renderCatalog(items) {
+    const root = document.getElementById("catalog-grid");
+    if (!root) return;
+    root.innerHTML = "";
+    items.forEach((item) => root.appendChild(buildCard(item, true)));
+  }
+
+  function renderBreadcrumb() {
+    const root = document.getElementById("breadcrumb");
+    if (!root) return;
+    const homeHref = document.body.dataset.page === "catalogo" ? "../index.html" : "index.html";
+    root.innerHTML = `<a href="${homeHref}">Início</a> <span>›</span> <span>Catálogo</span>`;
+  }
+
+  function applyHero() {
+    const hero = document.querySelector(".hero");
+    if (!hero) return;
+    const featured = state.items.find((item) => item.id === data.featuredId) || state.items[0];
+    hero.style.backgroundImage = `linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.45), rgba(0,0,0,.78)), url("${featured.backdropUrl}")`;
+  }
+
+  function setupFilters() {
+    const buttons = Array.from(document.querySelectorAll(".filter"));
+    if (!buttons.length) return;
+
+    function update() {
+      buttons.forEach((btn) => {
+        const active = btn.textContent.trim() === state.activeFilter;
+        btn.classList.toggle("active", active);
+      });
+      const filtered = state.activeFilter === "Todos"
+        ? state.items
+        : state.items.filter((item) => item.genre === state.activeFilter);
+      renderCatalog(filtered);
     }
-  });
 
-  return article;
-}
-
-function setSkeleton(containerId, count = 6) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-  container.innerHTML = '';
-  for (let i = 0; i < count; i++) {
-    const skeleton = document.createElement('article');
-    skeleton.className = 'media-card skeleton';
-    skeleton.innerHTML = '<div class="skeleton-poster"></div><div class="media-info"><div class="skeleton-text"></div><div class="skeleton-text short"></div></div>';
-    container.appendChild(skeleton);
-  }
-}
-
-function renderRow(containerId, items) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-  container.innerHTML = '';
-  const itemsToShow = items.slice(0, 8);
-  itemsToShow.forEach(item => container.appendChild(createCard(item)));
-}
-
-async function loadMedia() {
-  const dataUrl = new URL('../data/media.json', document.currentScript.src).href;
-  try {
-    const response = await fetch(dataUrl, { cache: 'no-cache' });
-    if (!response.ok) throw new Error('Falha ao carregar dados');
-    const mediaItems = await response.json();
-
-    renderRow('trending-row', mediaItems);
-    renderRow('originals-row', mediaItems);
-    renderRow('recommendations-row', mediaItems);
-    const catalogGrid = document.getElementById('catalog-grid');
-    if (catalogGrid) renderRow('catalog-grid', mediaItems);
-
-    const continueRow = document.getElementById('continue-row');
-    if (continueRow && localStorage.getItem('lastSeen')) {
-      const lastSeenList = JSON.parse(localStorage.getItem('lastSeen'));
-      renderRow('continue-row', lastSeenList);
-    }
-  } catch (error) {
-    console.error(error);
-    document.querySelectorAll('.container').forEach(el => el.setAttribute('aria-busy', 'false'));
-    const msg = document.createElement('p');
-    msg.className = 'error-message';
-    msg.textContent = 'Não foi possível carregar o catálogo no momento. Tente novamente em instantes.';
-    document.body.appendChild(msg);
-  }
-}
-
-function initFilters() {
-  const filterButtons = document.querySelectorAll('.filter');
-  if (!filterButtons.length) return;
-
-  filterButtons.forEach(button => {
-    button.addEventListener('click', async () => {
-      document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
-      button.classList.add('active');
-
-      const genre = button.textContent.trim();
-      const dataUrl = new URL('../data/media.json', document.currentScript.src).href;
-      const response = await fetch(dataUrl, { cache: 'no-cache' });
-      const catalog = await response.json();
-      const filtered = genre === 'Todos' ? catalog : catalog.filter(item => item.genre === genre);
-      renderRow('catalog-grid', filtered);
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeFilter = btn.textContent.trim();
+        update();
+      });
     });
-  });
-}
 
-function initBreadcrumb() {
-  const breadcrumb = document.getElementById('breadcrumb');
-  if (!breadcrumb) return;
-  breadcrumb.innerHTML = '<a href="#/home">Início</a> › <span>Catálogo</span>';
-}
-
-function showPage(pageId) {
-  const pages = ['app-home', 'app-catalog', 'app-planos', 'app-login', 'app-detalhe'];
-  pages.forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.classList.toggle('hidden', id !== pageId);
-  });
-}
-
-function renderHome() {
-  showPage('app-home');
-}
-
-function renderCatalog() {
-  showPage('app-catalog');
-  initBreadcrumb();
-}
-
-function renderPlanos() {
-  showPage('app-planos');
-}
-
-function renderLogin() {
-  showPage('app-login');
-}
-
-function renderDetalhe() {
-  showPage('app-detalhe');
-}
-
-function router() {
-  const hash = window.location.hash.replace('#', '') || '/home';
-  switch (hash) {
-    case '/catalogo':
-      renderCatalog();
-      break;
-    case '/planos':
-      renderPlanos();
-      break;
-    case '/login':
-      renderLogin();
-      break;
-    case '/detalhe':
-      renderDetalhe();
-      break;
-    default:
-      renderHome();
-      break;
+    update();
   }
-}
 
-window.addEventListener('hashchange', router);
-
-document.addEventListener('DOMContentLoaded', () => {
-  setSkeleton('trending-row');
-  setSkeleton('originals-row');
-  setSkeleton('recommendations-row');
-  setSkeleton('catalog-grid', 8);
-  loadMedia();
-  initFilters();
-  initBreadcrumb();
-  router();
-
-  const themeToggle = document.getElementById('theme-toggle');
-  if (themeToggle) {
-    const currentTheme = localStorage.getItem('theme') || 'dark';
-    document.body.classList.toggle('dark', currentTheme === 'dark');
-    themeToggle.textContent = currentTheme === 'dark' ? 'Claro' : 'Escuro';
-
-    themeToggle.addEventListener('click', () => {
-      const isDark = document.body.classList.toggle('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      themeToggle.textContent = isDark ? 'Claro' : 'Escuro';
+  function setupThemeToggle() {
+    const btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      document.body.classList.toggle("theme-light");
     });
   }
-});
+
+  function initHome() {
+    renderRow("#trending-row", state.items.slice(0, 4));
+    renderRow("#originals-row", state.items.filter((item) => item.original));
+    renderRow("#continue-row", state.items.slice(2, 6));
+    applyHero();
+  }
+
+  function initCatalogPage() {
+    renderBreadcrumb();
+    setupFilters();
+  }
+
+  injectRuntimeStyles();
+  setupThemeToggle();
+
+  if (document.body.dataset.page === "home") initHome();
+  if (document.body.dataset.page === "catalogo") initCatalogPage();
+
+  // fallback: if a catalog grid exists on any page, render all items
+  if (document.getElementById("catalog-grid") && !document.querySelectorAll("#catalog-grid .sk-catalog-card").length) {
+    renderCatalog(state.items);
+  }
+})();

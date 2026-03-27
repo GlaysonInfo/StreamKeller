@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Horizonte Vermelho",
+    "genre": "Ficção",
+    "poster": "assets/images/catalog/01-horizonte-vermelho.png",
+    "backdrop": "assets/images/catalog/01-horizonte-vermelho-backdrop.png"
+  },
+  {
+    "title": "Cidade Submersa",
+    "genre": "Drama",
+    "poster": "assets/images/catalog/02-cidade-submersa.png",
+    "backdrop": "assets/images/catalog/02-cidade-submersa-backdrop.png"
+  },
+  {
+    "title": "Último Protocolo",
+    "genre": "Ação",
+    "poster": "assets/images/catalog/03-ultimo-protocolo.png",
+    "backdrop": "assets/images/catalog/03-ultimo-protocolo-backdrop.png"
+  },
+  {
+    "title": "Além da Névoa",
+    "genre": "Suspense",
+    "poster": "assets/images/catalog/04-alem-da-nevoa.png",
+    "backdrop": "assets/images/catalog/04-alem-da-nevoa-backdrop.png"
+  },
+  {
+    "title": "Pulso da Terra",
+    "genre": "Documentário",
+    "poster": "assets/images/catalog/05-pulso-da-terra.png",
+    "backdrop": "assets/images/catalog/05-pulso-da-terra-backdrop.png"
+  },
+  {
+    "title": "Código Atlas",
+    "genre": "Ficção",
+    "poster": "assets/images/catalog/06-codigo-atlas.png",
+    "backdrop": "assets/images/catalog/06-codigo-atlas-backdrop.png"
+  },
+  {
+    "title": "Noite de Vidro",
+    "genre": "Drama",
+    "poster": "assets/images/catalog/07-noite-de-vidro.png",
+    "backdrop": "assets/images/catalog/07-noite-de-vidro-backdrop.png"
+  },
+  {
+    "title": "Rota 27",
+    "genre": "Ação",
+    "poster": "assets/images/catalog/08-rota-27.png",
+    "backdrop": "assets/images/catalog/08-rota-27-backdrop.png"
+  }
+]

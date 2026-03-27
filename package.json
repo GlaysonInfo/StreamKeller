@@ -1,0 +1,8 @@
+{
+  "name": "streamkeller",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "generate-images": "node scripts/generate-images.js"
+  }
+}
